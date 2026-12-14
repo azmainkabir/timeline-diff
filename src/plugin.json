@@ -1,0 +1,45 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
+  "type": "panel",
+  "name": "Timeline Diff",
+  "id": "myorg-timelinediff-panel",
+  "info": {
+    "keywords": [
+      "panel",
+      "timeline",
+      "gantt",
+      "compare",
+      "diff",
+      "duration",
+      "performance",
+      "regression",
+      "trace",
+      "tasks"
+    ],
+    "description": "Timeline of tasks or steps with run-to-run comparison: see which step got slower between builds, releases or runs.",
+    "author": {
+      "name": "Azmain Kabir"
+    },
+    "logos": {
+      "small": "img/logo.svg",
+      "large": "img/logo.svg"
+    },
+    "links": [],
+    "screenshots": [
+      {
+        "name": "Comparing builds",
+        "path": "img/screenshot-compare.png"
+      },
+      {
+        "name": "Single run with marks",
+        "path": "img/screenshot-single.png"
+      }
+    ],
+    "version": "%VERSION%",
+    "updated": "%TODAY%"
+  },
+  "dependencies": {
+    "grafanaDependency": ">=13.2.0",
+    "plugins": []
+  }
+}

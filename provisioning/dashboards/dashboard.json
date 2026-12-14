@@ -1,0 +1,190 @@
+{
+  "uid": "timeline-diff-demo",
+  "title": "Timeline Diff demo \u2013 camera app builds",
+  "editable": true,
+  "schemaVersion": 39,
+  "time": {
+    "from": "2025-01-01T09:59:00.000Z",
+    "to": "2025-01-01T10:17:00.000Z"
+  },
+  "timezone": "utc",
+  "panels": [
+    {
+      "id": 3,
+      "type": "text",
+      "title": "",
+      "gridPos": {
+        "h": 9,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "### Camera app: same photo, several builds\n\nThe same picture (**IMG_0042.jpg**) was taken with four builds of the app: **v2.2.0, v2.3.0, v2.4.0, v2.5.0**.\n\n**Comparison (middle panel).** Pick two or more builds in the **build** selector in the panel toolbar. The **first build you pick is the reference**. Each build has its own border colour, also used for its name in the row labels; the legend under the chart shows which colour is which build. Each function gets one row per build. Times are measured from the start of each run, so the bars line up and you can compare their lengths.\n* **Hover a bar** to see its duration against the reference, e.g. `v2.3.0: 140 ms \u2192 v2.4.0: 520 ms (+380 ms, +271%)`.\n* Things to look at: `v2.4.0` has a slow `NoiseReduction.apply()`. In `v2.5.0` that is fixed, but `HDRMerge.fuse()` got slower. Remove builds or change their order in the selector to change the comparison.\n* Use **Search** or the item selector to show only some operations, e.g. type `ISP`. Bar colour = operation.\n\n**Single run tracking (bottom panel).** Pick **one** build to follow it on a real clock axis. Turn on **Mark** and click to drop markers. Each marker shows its time and the time since the previous marker (e.g. `+520 ms`). Click a marker to remove it."
+      }
+    },
+    {
+      "id": 1,
+      "type": "myorg-timelinediff-panel",
+      "title": "IMG_0042.jpg \u2013 function timings per build (pick builds in the toolbar)",
+      "gridPos": {
+        "h": 24,
+        "w": 24,
+        "x": 0,
+        "y": 9
+      },
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "trlxrdZVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "trlxrdZVk"
+          },
+          "scenarioId": "raw_frame",
+          "rawFrameContent": "[\n  {\n    \"columns\": [\n      {\n        \"text\": \"start\",\n        \"type\": \"time\"\n      },\n      {\n        \"text\": \"end\",\n        \"type\": \"time\"\n      },\n      {\n        \"text\": \"operation\",\n        \"type\": \"string\"\n      },\n      {\n        \"text\": \"function\",\n        \"type\": \"string\"\n      },\n      {\n        \"text\": \"build\",\n        \"type\": \"string\"\n      },\n      {\n        \"text\": \"thread\",\n        \"type\": \"string\"\n      },\n      {\n        \"text\": \"image\",\n        \"type\": \"string\"\n      },\n      {\n        \"text\": \"duration_ms\",\n        \"type\": \"number\"\n      }\n    ],\n    \"rows\": [\n      [\n        1735725600000,\n        1735725600126,\n        \"1. Capture\",\n        \"CameraManager.open()\",\n        \"v2.2.0\",\n        \"camera\",\n        \"IMG_0042.jpg\",\n        126\n      ],\n      [\n        1735725600131,\n        1735725600476,\n        \"1. Capture\",\n        \"AutoFocus.lock()\",\n        \"v2.2.0\",\n        \"camera\",\n        \"IMG_0042.jpg\",\n        345\n      ],\n      [\n        1735725600481,\n        1735725600663,\n        \"1. Capture\",\n        \"AutoExposure.converge()\",\n        \"v2.2.0\",\n        \"camera\",\n        \"IMG_0042.jpg\",\n        182\n      ],\n      [\n        1735725600668,\n        1735725600729,\n        \"1. Capture\",\n        \"Sensor.readFrame()\",\n        \"v2.2.0\",\n        \"camera\",\n        \"IMG_0042.jpg\",\n        61\n      ],\n      [\n        1735725600734,\n        1735725600829,\n        \"2. ISP processing\",\n        \"Demosaic.run()\",\n        \"v2.2.0\",\n        \"isp\",\n        \"IMG_0042.jpg\",\n        95\n      ],\n      [\n        1735725600834,\n        1735725600984,\n        \"2. ISP processing\",\n        \"NoiseReduction.apply()\",\n        \"v2.2.0\",\n        \"isp\",\n        \"IMG_0042.jpg\",\n        150\n      ],\n      [\n        1735725600989,\n        1735725601061,\n        \"2. ISP processing\",\n        \"ToneMapping.apply()\",\n        \"v2.2.0\",\n        \"isp\",\n        \"IMG_0042.jpg\",\n        72\n      ],\n      [\n        1735725601066,\n        1735725601196,\n        \"3. Post-processing\",\n        \"FaceDetection.detect()\",\n        \"v2.2.0\",\n        \"ml\",\n        \"IMG_0042.jpg\",\n        130\n      ],\n      [\n        1735725601201,\n        1735725601446,\n        \"3. Post-processing\",\n        \"HDRMerge.fuse()\",\n        \"v2.2.0\",\n        \"gpu\",\n        \"IMG_0042.jpg\",\n        245\n      ],\n      [\n        1735725601451,\n        1735725601503,\n        \"3. Post-processing\",\n        \"Sharpen.apply()\",\n        \"v2.2.0\",\n        \"gpu\",\n        \"IMG_0042.jpg\",\n        52\n      ],\n      [\n        1735725601508,\n        1735725601678,\n        \"4. Encode & save\",\n        \"JpegEncoder.encode()\",\n        \"v2.2.0\",\n        \"encoder\",\n        \"IMG_0042.jpg\",\n        170\n      ],\n      [\n        1735725601683,\n        1735725601698,\n        \"4. Encode & save\",\n        \"Exif.write()\",\n        \"v2.2.0\",\n        \"io\",\n        \"IMG_0042.jpg\",\n        15\n      ],\n      [\n        1735725601703,\n        1735725601785,\n        \"4. Encode & save\",\n        \"Storage.write()\",\n        \"v2.2.0\",\n        \"io\",\n        \"IMG_0042.jpg\",\n        82\n      ],\n      [\n        1735725900000,\n        1735725900120,\n        \"1. Capture\",\n        \"CameraManager.open()\",\n        \"v2.3.0\",\n        \"camera\",\n        \"IMG_0042.jpg\",\n        120\n      ],\n      [\n        1735725900125,\n        1735725900425,\n        \"1. Capture\",\n        \"AutoFocus.lock()\",\n        \"v2.3.0\",\n        \"camera\",\n        \"IMG_0042.jpg\",\n        300\n      ],\n      [\n        1735725900430,\n        1735725900610,\n        \"1. Capture\",\n        \"AutoExposure.converge()\",\n        \"v2.3.0\",\n        \"camera\",\n        \"IMG_0042.jpg\",\n        180\n      ],\n      [\n        1735725900615,\n        1735725900675,\n        \"1. Capture\",\n        \"Sensor.readFrame()\",\n        \"v2.3.0\",\n        \"camera\",\n        \"IMG_0042.jpg\",\n        60\n      ],\n      [\n        1735725900680,\n        1735725900770,\n        \"2. ISP processing\",\n        \"Demosaic.run()\",\n        \"v2.3.0\",\n        \"isp\",\n        \"IMG_0042.jpg\",\n        90\n      ],\n      [\n        1735725900775,\n        1735725900915,\n        \"2. ISP processing\",\n        \"NoiseReduction.apply()\",\n        \"v2.3.0\",\n        \"isp\",\n        \"IMG_0042.jpg\",\n        140\n      ],\n      [\n        1735725900920,\n        1735725900990,\n        \"2. ISP processing\",\n        \"ToneMapping.apply()\",\n        \"v2.3.0\",\n        \"isp\",\n        \"IMG_0042.jpg\",\n        70\n      ],\n      [\n        1735725900995,\n        1735725901105,\n        \"3. Post-processing\",\n        \"FaceDetection.detect()\",\n        \"v2.3.0\",\n        \"ml\",\n        \"IMG_0042.jpg\",\n        110\n      ],\n      [\n        1735725901110,\n        1735725901350,\n        \"3. Post-processing\",\n        \"HDRMerge.fuse()\",\n        \"v2.3.0\",\n        \"gpu\",\n        \"IMG_0042.jpg\",\n        240\n      ],\n      [\n        1735725901355,\n        1735725901405,\n        \"3. Post-processing\",\n        \"Sharpen.apply()\",\n        \"v2.3.0\",\n        \"gpu\",\n        \"IMG_0042.jpg\",\n        50\n      ],\n      [\n        1735725901410,\n        1735725901570,\n        \"4. Encode & save\",\n        \"JpegEncoder.encode()\",\n        \"v2.3.0\",\n        \"encoder\",\n        \"IMG_0042.jpg\",\n        160\n      ],\n      [\n        1735725901575,\n        1735725901590,\n        \"4. Encode & save\",\n        \"Exif.write()\",\n        \"v2.3.0\",\n        \"io\",\n        \"IMG_0042.jpg\",\n        15\n      ],\n      [\n        1735725901595,\n        1735725901675,\n        \"4. Encode & save\",\n        \"Storage.write()\",\n        \"v2.3.0\",\n        \"io\",\n        \"IMG_0042.jpg\",\n        80\n      ],\n      [\n        1735726200000,\n        1735726200124,\n        \"1. Capture\",\n        \"CameraManager.open()\",\n        \"v2.4.0\",\n        \"camera\",\n        \"IMG_0042.jpg\",\n        124\n      ],\n      [\n        1735726200129,\n        1735726200437,\n        \"1. Capture\",\n        \"AutoFocus.lock()\",\n        \"v2.4.0\",\n        \"camera\",\n        \"IMG_0042.jpg\",\n        308\n      ],\n      [\n        1735726200442,\n        1735726200628,\n        \"1. Capture\",\n        \"AutoExposure.converge()\",\n        \"v2.4.0\",\n        \"camera\",\n        \"IMG_0042.jpg\",\n        186\n      ],\n      [\n        1735726200633,\n        1735726200694,\n        \"1. Capture\",\n        \"Sensor.readFrame()\",\n        \"v2.4.0\",\n        \"camera\",\n        \"IMG_0042.jpg\",\n        61\n      ],\n      [\n        1735726200699,\n        1735726200792,\n        \"2. ISP processing\",\n        \"Demosaic.run()\",\n        \"v2.4.0\",\n        \"isp\",\n        \"IMG_0042.jpg\",\n        93\n      ],\n      [\n        1735726200797,\n        1735726201317,\n        \"2. ISP processing\",\n        \"NoiseReduction.apply()\",\n        \"v2.4.0\",\n        \"isp\",\n        \"IMG_0042.jpg\",\n        520\n      ],\n      [\n        1735726201322,\n        1735726201396,\n        \"2. ISP processing\",\n        \"ToneMapping.apply()\",\n        \"v2.4.0\",\n        \"isp\",\n        \"IMG_0042.jpg\",\n        74\n      ],\n      [\n        1735726201401,\n        1735726201517,\n        \"3. Post-processing\",\n        \"FaceDetection.detect()\",\n        \"v2.4.0\",\n        \"ml\",\n        \"IMG_0042.jpg\",\n        116\n      ],\n      [\n        1735726201522,\n        1735726201774,\n        \"3. Post-processing\",\n        \"HDRMerge.fuse()\",\n        \"v2.4.0\",\n        \"gpu\",\n        \"IMG_0042.jpg\",\n        252\n      ],\n      [\n        1735726201779,\n        1735726201831,\n        \"3. Post-processing\",\n        \"Sharpen.apply()\",\n        \"v2.4.0\",\n        \"gpu\",\n        \"IMG_0042.jpg\",\n        52\n      ],\n      [\n        1735726201836,\n        1735726202002,\n        \"4. Encode & save\",\n        \"JpegEncoder.encode()\",\n        \"v2.4.0\",\n        \"encoder\",\n        \"IMG_0042.jpg\",\n        166\n      ],\n      [\n        1735726202007,\n        1735726202022,\n        \"4. Encode & save\",\n        \"Exif.write()\",\n        \"v2.4.0\",\n        \"io\",\n        \"IMG_0042.jpg\",\n        15\n      ],\n      [\n        1735726202027,\n        1735726202111,\n        \"4. Encode & save\",\n        \"Storage.write()\",\n        \"v2.4.0\",\n        \"io\",\n        \"IMG_0042.jpg\",\n        84\n      ],\n      [\n        1735726500000,\n        1735726500121,\n        \"1. Capture\",\n        \"CameraManager.open()\",\n        \"v2.5.0\",\n        \"camera\",\n        \"IMG_0042.jpg\",\n        121\n      ],\n      [\n        1735726500126,\n        1735726500428,\n        \"1. Capture\",\n        \"AutoFocus.lock()\",\n        \"v2.5.0\",\n        \"camera\",\n        \"IMG_0042.jpg\",\n        302\n      ],\n      [\n        1735726500433,\n        1735726500614,\n        \"1. Capture\",\n        \"AutoExposure.converge()\",\n        \"v2.5.0\",\n        \"camera\",\n        \"IMG_0042.jpg\",\n        181\n      ],\n      [\n        1735726500619,\n        1735726500679,\n        \"1. Capture\",\n        \"Sensor.readFrame()\",\n        \"v2.5.0\",\n        \"camera\",\n        \"IMG_0042.jpg\",\n        60\n      ],\n      [\n        1735726500684,\n        1735726500775,\n        \"2. ISP processing\",\n        \"Demosaic.run()\",\n        \"v2.5.0\",\n        \"isp\",\n        \"IMG_0042.jpg\",\n        91\n      ],\n      [\n        1735726500780,\n        1735726500925,\n        \"2. ISP processing\",\n        \"NoiseReduction.apply()\",\n        \"v2.5.0\",\n        \"isp\",\n        \"IMG_0042.jpg\",\n        145\n      ],\n      [\n        1735726500930,\n        1735726501001,\n        \"2. ISP processing\",\n        \"ToneMapping.apply()\",\n        \"v2.5.0\",\n        \"isp\",\n        \"IMG_0042.jpg\",\n        71\n      ],\n      [\n        1735726501006,\n        1735726501118,\n        \"3. Post-processing\",\n        \"FaceDetection.detect()\",\n        \"v2.5.0\",\n        \"ml\",\n        \"IMG_0042.jpg\",\n        112\n      ],\n      [\n        1735726501123,\n        1735726501533,\n        \"3. Post-processing\",\n        \"HDRMerge.fuse()\",\n        \"v2.5.0\",\n        \"gpu\",\n        \"IMG_0042.jpg\",\n        410\n      ],\n      [\n        1735726501538,\n        1735726501589,\n        \"3. Post-processing\",\n        \"Sharpen.apply()\",\n        \"v2.5.0\",\n        \"gpu\",\n        \"IMG_0042.jpg\",\n        51\n      ],\n      [\n        1735726501594,\n        1735726501756,\n        \"4. Encode & save\",\n        \"JpegEncoder.encode()\",\n        \"v2.5.0\",\n        \"encoder\",\n        \"IMG_0042.jpg\",\n        162\n      ],\n      [\n        1735726501761,\n        1735726501776,\n        \"4. Encode & save\",\n        \"Exif.write()\",\n        \"v2.5.0\",\n        \"io\",\n        \"IMG_0042.jpg\",\n        15\n      ],\n      [\n        1735726501781,\n        1735726501862,\n        \"4. Encode & save\",\n        \"Storage.write()\",\n        \"v2.5.0\",\n        \"io\",\n        \"IMG_0042.jpg\",\n        81\n      ]\n    ]\n  }\n]"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "textField": "operation",
+        "textFieldChild": "function",
+        "groupByField": "build",
+        "startField": "start",
+        "endField": "end",
+        "colorByField": "operation",
+        "labelFields": [
+          "operation",
+          "thread",
+          "build",
+          "image"
+        ],
+        "showYAxis": true,
+        "sortBy": "startTime",
+        "sortOrder": "asc",
+        "colors": [
+          {
+            "text": "1. Capture",
+            "color": "#5794F2"
+          },
+          {
+            "text": "2. ISP processing",
+            "color": "#FF9830"
+          },
+          {
+            "text": "3. Post-processing",
+            "color": "#B877D9"
+          },
+          {
+            "text": "4. Encode & save",
+            "color": "#73BF69"
+          }
+        ],
+        "selectedGroupsForFilter": [
+          "1. Capture",
+          "2. ISP processing",
+          "3. Post-processing",
+          "4. Encode & save"
+        ],
+        "selectedBuilds": [
+          "v2.3.0",
+          "v2.4.0",
+          "v2.5.0"
+        ],
+        "showBuildBorders": true
+      }
+    },
+    {
+      "id": 2,
+      "type": "myorg-timelinediff-panel",
+      "title": "Single run tracking (pick one build, use Mark to measure)",
+      "gridPos": {
+        "h": 14,
+        "w": 24,
+        "x": 0,
+        "y": 33
+      },
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "trlxrdZVk"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "trlxrdZVk"
+          },
+          "scenarioId": "raw_frame",
+          "rawFrameContent": "[\n  {\n    \"columns\": [\n      {\n        \"text\": \"start\",\n        \"type\": \"time\"\n      },\n      {\n        \"text\": \"end\",\n        \"type\": \"time\"\n      },\n      {\n        \"text\": \"operation\",\n        \"type\": \"string\"\n      },\n      {\n        \"text\": \"function\",\n        \"type\": \"string\"\n      },\n      {\n        \"text\": \"build\",\n        \"type\": \"string\"\n      },\n      {\n        \"text\": \"thread\",\n        \"type\": \"string\"\n      },\n      {\n        \"text\": \"image\",\n        \"type\": \"string\"\n      },\n      {\n        \"text\": \"duration_ms\",\n        \"type\": \"number\"\n      }\n    ],\n    \"rows\": [\n      [\n        1735725600000,\n        1735725600126,\n        \"1. Capture\",\n        \"CameraManager.open()\",\n        \"v2.2.0\",\n        \"camera\",\n        \"IMG_0042.jpg\",\n        126\n      ],\n      [\n        1735725600131,\n        1735725600476,\n        \"1. Capture\",\n        \"AutoFocus.lock()\",\n        \"v2.2.0\",\n        \"camera\",\n        \"IMG_0042.jpg\",\n        345\n      ],\n      [\n        1735725600481,\n        1735725600663,\n        \"1. Capture\",\n        \"AutoExposure.converge()\",\n        \"v2.2.0\",\n        \"camera\",\n        \"IMG_0042.jpg\",\n        182\n      ],\n      [\n        1735725600668,\n        1735725600729,\n        \"1. Capture\",\n        \"Sensor.readFrame()\",\n        \"v2.2.0\",\n        \"camera\",\n        \"IMG_0042.jpg\",\n        61\n      ],\n      [\n        1735725600734,\n        1735725600829,\n        \"2. ISP processing\",\n        \"Demosaic.run()\",\n        \"v2.2.0\",\n        \"isp\",\n        \"IMG_0042.jpg\",\n        95\n      ],\n      [\n        1735725600834,\n        1735725600984,\n        \"2. ISP processing\",\n        \"NoiseReduction.apply()\",\n        \"v2.2.0\",\n        \"isp\",\n        \"IMG_0042.jpg\",\n        150\n      ],\n      [\n        1735725600989,\n        1735725601061,\n        \"2. ISP processing\",\n        \"ToneMapping.apply()\",\n        \"v2.2.0\",\n        \"isp\",\n        \"IMG_0042.jpg\",\n        72\n      ],\n      [\n        1735725601066,\n        1735725601196,\n        \"3. Post-processing\",\n        \"FaceDetection.detect()\",\n        \"v2.2.0\",\n        \"ml\",\n        \"IMG_0042.jpg\",\n        130\n      ],\n      [\n        1735725601201,\n        1735725601446,\n        \"3. Post-processing\",\n        \"HDRMerge.fuse()\",\n        \"v2.2.0\",\n        \"gpu\",\n        \"IMG_0042.jpg\",\n        245\n      ],\n      [\n        1735725601451,\n        1735725601503,\n        \"3. Post-processing\",\n        \"Sharpen.apply()\",\n        \"v2.2.0\",\n        \"gpu\",\n        \"IMG_0042.jpg\",\n        52\n      ],\n      [\n        1735725601508,\n        1735725601678,\n        \"4. Encode & save\",\n        \"JpegEncoder.encode()\",\n        \"v2.2.0\",\n        \"encoder\",\n        \"IMG_0042.jpg\",\n        170\n      ],\n      [\n        1735725601683,\n        1735725601698,\n        \"4. Encode & save\",\n        \"Exif.write()\",\n        \"v2.2.0\",\n        \"io\",\n        \"IMG_0042.jpg\",\n        15\n      ],\n      [\n        1735725601703,\n        1735725601785,\n        \"4. Encode & save\",\n        \"Storage.write()\",\n        \"v2.2.0\",\n        \"io\",\n        \"IMG_0042.jpg\",\n        82\n      ],\n      [\n        1735725900000,\n        1735725900120,\n        \"1. Capture\",\n        \"CameraManager.open()\",\n        \"v2.3.0\",\n        \"camera\",\n        \"IMG_0042.jpg\",\n        120\n      ],\n      [\n        1735725900125,\n        1735725900425,\n        \"1. Capture\",\n        \"AutoFocus.lock()\",\n        \"v2.3.0\",\n        \"camera\",\n        \"IMG_0042.jpg\",\n        300\n      ],\n      [\n        1735725900430,\n        1735725900610,\n        \"1. Capture\",\n        \"AutoExposure.converge()\",\n        \"v2.3.0\",\n        \"camera\",\n        \"IMG_0042.jpg\",\n        180\n      ],\n      [\n        1735725900615,\n        1735725900675,\n        \"1. Capture\",\n        \"Sensor.readFrame()\",\n        \"v2.3.0\",\n        \"camera\",\n        \"IMG_0042.jpg\",\n        60\n      ],\n      [\n        1735725900680,\n        1735725900770,\n        \"2. ISP processing\",\n        \"Demosaic.run()\",\n        \"v2.3.0\",\n        \"isp\",\n        \"IMG_0042.jpg\",\n        90\n      ],\n      [\n        1735725900775,\n        1735725900915,\n        \"2. ISP processing\",\n        \"NoiseReduction.apply()\",\n        \"v2.3.0\",\n        \"isp\",\n        \"IMG_0042.jpg\",\n        140\n      ],\n      [\n        1735725900920,\n        1735725900990,\n        \"2. ISP processing\",\n        \"ToneMapping.apply()\",\n        \"v2.3.0\",\n        \"isp\",\n        \"IMG_0042.jpg\",\n        70\n      ],\n      [\n        1735725900995,\n        1735725901105,\n        \"3. Post-processing\",\n        \"FaceDetection.detect()\",\n        \"v2.3.0\",\n        \"ml\",\n        \"IMG_0042.jpg\",\n        110\n      ],\n      [\n        1735725901110,\n        1735725901350,\n        \"3. Post-processing\",\n        \"HDRMerge.fuse()\",\n        \"v2.3.0\",\n        \"gpu\",\n        \"IMG_0042.jpg\",\n        240\n      ],\n      [\n        1735725901355,\n        1735725901405,\n        \"3. Post-processing\",\n        \"Sharpen.apply()\",\n        \"v2.3.0\",\n        \"gpu\",\n        \"IMG_0042.jpg\",\n        50\n      ],\n      [\n        1735725901410,\n        1735725901570,\n        \"4. Encode & save\",\n        \"JpegEncoder.encode()\",\n        \"v2.3.0\",\n        \"encoder\",\n        \"IMG_0042.jpg\",\n        160\n      ],\n      [\n        1735725901575,\n        1735725901590,\n        \"4. Encode & save\",\n        \"Exif.write()\",\n        \"v2.3.0\",\n        \"io\",\n        \"IMG_0042.jpg\",\n        15\n      ],\n      [\n        1735725901595,\n        1735725901675,\n        \"4. Encode & save\",\n        \"Storage.write()\",\n        \"v2.3.0\",\n        \"io\",\n        \"IMG_0042.jpg\",\n        80\n      ],\n      [\n        1735726200000,\n        1735726200124,\n        \"1. Capture\",\n        \"CameraManager.open()\",\n        \"v2.4.0\",\n        \"camera\",\n        \"IMG_0042.jpg\",\n        124\n      ],\n      [\n        1735726200129,\n        1735726200437,\n        \"1. Capture\",\n        \"AutoFocus.lock()\",\n        \"v2.4.0\",\n        \"camera\",\n        \"IMG_0042.jpg\",\n        308\n      ],\n      [\n        1735726200442,\n        1735726200628,\n        \"1. Capture\",\n        \"AutoExposure.converge()\",\n        \"v2.4.0\",\n        \"camera\",\n        \"IMG_0042.jpg\",\n        186\n      ],\n      [\n        1735726200633,\n        1735726200694,\n        \"1. Capture\",\n        \"Sensor.readFrame()\",\n        \"v2.4.0\",\n        \"camera\",\n        \"IMG_0042.jpg\",\n        61\n      ],\n      [\n        1735726200699,\n        1735726200792,\n        \"2. ISP processing\",\n        \"Demosaic.run()\",\n        \"v2.4.0\",\n        \"isp\",\n        \"IMG_0042.jpg\",\n        93\n      ],\n      [\n        1735726200797,\n        1735726201317,\n        \"2. ISP processing\",\n        \"NoiseReduction.apply()\",\n        \"v2.4.0\",\n        \"isp\",\n        \"IMG_0042.jpg\",\n        520\n      ],\n      [\n        1735726201322,\n        1735726201396,\n        \"2. ISP processing\",\n        \"ToneMapping.apply()\",\n        \"v2.4.0\",\n        \"isp\",\n        \"IMG_0042.jpg\",\n        74\n      ],\n      [\n        1735726201401,\n        1735726201517,\n        \"3. Post-processing\",\n        \"FaceDetection.detect()\",\n        \"v2.4.0\",\n        \"ml\",\n        \"IMG_0042.jpg\",\n        116\n      ],\n      [\n        1735726201522,\n        1735726201774,\n        \"3. Post-processing\",\n        \"HDRMerge.fuse()\",\n        \"v2.4.0\",\n        \"gpu\",\n        \"IMG_0042.jpg\",\n        252\n      ],\n      [\n        1735726201779,\n        1735726201831,\n        \"3. Post-processing\",\n        \"Sharpen.apply()\",\n        \"v2.4.0\",\n        \"gpu\",\n        \"IMG_0042.jpg\",\n        52\n      ],\n      [\n        1735726201836,\n        1735726202002,\n        \"4. Encode & save\",\n        \"JpegEncoder.encode()\",\n        \"v2.4.0\",\n        \"encoder\",\n        \"IMG_0042.jpg\",\n        166\n      ],\n      [\n        1735726202007,\n        1735726202022,\n        \"4. Encode & save\",\n        \"Exif.write()\",\n        \"v2.4.0\",\n        \"io\",\n        \"IMG_0042.jpg\",\n        15\n      ],\n      [\n        1735726202027,\n        1735726202111,\n        \"4. Encode & save\",\n        \"Storage.write()\",\n        \"v2.4.0\",\n        \"io\",\n        \"IMG_0042.jpg\",\n        84\n      ],\n      [\n        1735726500000,\n        1735726500121,\n        \"1. Capture\",\n        \"CameraManager.open()\",\n        \"v2.5.0\",\n        \"camera\",\n        \"IMG_0042.jpg\",\n        121\n      ],\n      [\n        1735726500126,\n        1735726500428,\n        \"1. Capture\",\n        \"AutoFocus.lock()\",\n        \"v2.5.0\",\n        \"camera\",\n        \"IMG_0042.jpg\",\n        302\n      ],\n      [\n        1735726500433,\n        1735726500614,\n        \"1. Capture\",\n        \"AutoExposure.converge()\",\n        \"v2.5.0\",\n        \"camera\",\n        \"IMG_0042.jpg\",\n        181\n      ],\n      [\n        1735726500619,\n        1735726500679,\n        \"1. Capture\",\n        \"Sensor.readFrame()\",\n        \"v2.5.0\",\n        \"camera\",\n        \"IMG_0042.jpg\",\n        60\n      ],\n      [\n        1735726500684,\n        1735726500775,\n        \"2. ISP processing\",\n        \"Demosaic.run()\",\n        \"v2.5.0\",\n        \"isp\",\n        \"IMG_0042.jpg\",\n        91\n      ],\n      [\n        1735726500780,\n        1735726500925,\n        \"2. ISP processing\",\n        \"NoiseReduction.apply()\",\n        \"v2.5.0\",\n        \"isp\",\n        \"IMG_0042.jpg\",\n        145\n      ],\n      [\n        1735726500930,\n        1735726501001,\n        \"2. ISP processing\",\n        \"ToneMapping.apply()\",\n        \"v2.5.0\",\n        \"isp\",\n        \"IMG_0042.jpg\",\n        71\n      ],\n      [\n        1735726501006,\n        1735726501118,\n        \"3. Post-processing\",\n        \"FaceDetection.detect()\",\n        \"v2.5.0\",\n        \"ml\",\n        \"IMG_0042.jpg\",\n        112\n      ],\n      [\n        1735726501123,\n        1735726501533,\n        \"3. Post-processing\",\n        \"HDRMerge.fuse()\",\n        \"v2.5.0\",\n        \"gpu\",\n        \"IMG_0042.jpg\",\n        410\n      ],\n      [\n        1735726501538,\n        1735726501589,\n        \"3. Post-processing\",\n        \"Sharpen.apply()\",\n        \"v2.5.0\",\n        \"gpu\",\n        \"IMG_0042.jpg\",\n        51\n      ],\n      [\n        1735726501594,\n        1735726501756,\n        \"4. Encode & save\",\n        \"JpegEncoder.encode()\",\n        \"v2.5.0\",\n        \"encoder\",\n        \"IMG_0042.jpg\",\n        162\n      ],\n      [\n        1735726501761,\n        1735726501776,\n        \"4. Encode & save\",\n        \"Exif.write()\",\n        \"v2.5.0\",\n        \"io\",\n        \"IMG_0042.jpg\",\n        15\n      ],\n      [\n        1735726501781,\n        1735726501862,\n        \"4. Encode & save\",\n        \"Storage.write()\",\n        \"v2.5.0\",\n        \"io\",\n        \"IMG_0042.jpg\",\n        81\n      ]\n    ]\n  }\n]"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "textField": "operation",
+        "textFieldChild": "function",
+        "startField": "start",
+        "endField": "end",
+        "colorByField": "operation",
+        "labelFields": [
+          "operation",
+          "thread",
+          "build",
+          "image"
+        ],
+        "showYAxis": true,
+        "sortBy": "startTime",
+        "sortOrder": "asc",
+        "colors": [
+          {
+            "text": "1. Capture",
+            "color": "#5794F2"
+          },
+          {
+            "text": "2. ISP processing",
+            "color": "#FF9830"
+          },
+          {
+            "text": "3. Post-processing",
+            "color": "#B877D9"
+          },
+          {
+            "text": "4. Encode & save",
+            "color": "#73BF69"
+          }
+        ],
+        "selectedGroupsForFilter": [
+          "1. Capture",
+          "2. ISP processing",
+          "3. Post-processing",
+          "4. Encode & save"
+        ],
+        "markedPoints": [
+          {
+            "y": 150,
+            "timestamp": 1735726200797
+          },
+          {
+            "y": 185,
+            "timestamp": 1735726201317
+          }
+        ],
+        "groupByField": "build",
+        "selectedBuilds": [
+          "v2.4.0"
+        ]
+      }
+    }
+  ],
+  "description": "Demo for the Timeline Diff panel: the same photo captured with several app builds."
+}

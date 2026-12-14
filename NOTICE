@@ -1,0 +1,21 @@
+Timeline Diff
+Copyright 2026 Azmain Kabir
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes software derived from the Gantt panel for Grafana
+(https://github.com/marcusolsson/grafana-gantt-panel), Copyright Marcus Olsson
+and contributors, licensed under the Apache License, Version 2.0.
+The following files are based on that project and have been modified:
+  src/module.ts
+  src/components/TimelinePanel.tsx
+  src/components/TimelineChart.tsx
+  src/components/TaskBar.tsx
+  src/components/ColorEditor.tsx
+  src/components/ContextMenu.tsx
+
+This product bundles humanize-duration (https://github.com/EvanHahn/HumanizeDuration.js),
+released into the public domain under the Unlicense.
+
+It uses d3 (https://d3js.org, ISC License), which is provided by Grafana at
+runtime and not bundled.

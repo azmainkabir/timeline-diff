@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Timeline Diff">
+  <rect width="64" height="64" rx="12" fill="#181b1f"/>
+  <!-- step 1: same in both runs -->
+  <rect x="8" y="12" width="16" height="7" rx="2" fill="#5794F2"/>
+  <rect x="8" y="21" width="17" height="7" rx="2" fill="#5794F2" stroke="#33C4D6" stroke-width="1.5"/>
+  <!-- step 2: slower in the second run -->
+  <rect x="26" y="36" width="12" height="7" rx="2" fill="#FF9830"/>
+  <rect x="27" y="45" width="28" height="7" rx="2" fill="#FF9830" stroke="#33C4D6" stroke-width="1.5"/>
+  <!-- difference marker -->
+  <line x1="38" y1="33" x2="38" y2="56" stroke="#F2495C" stroke-width="1.5" stroke-dasharray="2 2"/>
+  <line x1="55" y1="33" x2="55" y2="56" stroke="#F2495C" stroke-width="1.5" stroke-dasharray="2 2"/>
+</svg>
