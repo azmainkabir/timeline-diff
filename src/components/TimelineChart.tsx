@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // Based on grafana-gantt-panel by Marcus Olsson (Apache-2.0), modified for Timeline Diff. See NOTICE.
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { css, cx } from '@emotion/css';
 import {
   AbsoluteTimeRange,
@@ -78,6 +78,42 @@ const shortDuration = humanizeDuration.humanizer({
   round: true,
 });
 
+/** A ref to attach to an element, and that element's current width. */
+function useElementWidth<T extends HTMLElement>(): [(el: T | null) => void, number] {
+  const [width, setWidth] = useState(0);
+  const observer = useRef<ResizeObserver | null>(null);
+  const ref = useCallback((el: T | null) => {
+    observer.current?.disconnect();
+    observer.current = null;
+    if (el && typeof ResizeObserver !== 'undefined') {
+      observer.current = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width));
+      observer.current.observe(el);
+    }
+  }, []);
+  return [ref, width];
+}
+
+/**
+ * How many selected values fit on one line of a MultiSelect this wide; the
+ * rest collapse into a "+N" counter instead of wrapping out of the toolbar.
+ * Undefined means they all fit.
+ */
+function chipsThatFit(labels: string[], width: number, font: string): number | undefined {
+  if (!width) {
+    return undefined;
+  }
+  // Clear button, "+N" counter, chevron and padding.
+  let used = 96;
+  for (let i = 0; i < labels.length; i++) {
+    // Chip padding, its remove button and the gap to the next chip.
+    used += measureText(labels[i], font) + 44;
+    if (used > width) {
+      return Math.max(1, i);
+    }
+  }
+  return undefined;
+}
+
 export const TimelineChart = ({
   textField,
   textFieldChild,
@@ -97,6 +133,8 @@ export const TimelineChart = ({
 }: Props) => {
   const theme = useTheme2();
   const styles = useStyles2(getStyles);
+  const [filterBoxRef, filterBoxWidth] = useElementWidth<HTMLDivElement>();
+  const [buildsBoxRef, buildsBoxWidth] = useElementWidth<HTMLDivElement>();
   const { experiments, sortBy, sortOrder, showYAxis } = options;
 
   // ---------------------------------------------------------------- state
@@ -305,7 +343,8 @@ export const TimelineChart = ({
     left: showYAxis ? widestLabel + 20 : 10,
     top: 0,
     bottom: 30 + (compareMode ? LEGEND_HEIGHT : 0),
-    right: 10,
+    // Tick labels are centred on their tick: leave room for half of the last one.
+    right: 30,
   };
   const chartWidth = Math.max(width - padding.left - padding.right, 1);
   const chartHeight = Math.max(svgHeight - padding.top - padding.bottom, 1);
@@ -339,23 +378,27 @@ export const TimelineChart = ({
     : d3.scaleTime().domain(getExtents()).range([0, chartWidth]);
 
   const relativeAxis = !compareMode && !!(experiments?.enabled && experiments.relativeXAxis);
-  const tickCount = Math.max(2, Math.floor(chartWidth / 90));
+  const formatTick = (value: number, ticks: number) => {
+    if (compareMode) {
+      return shortDuration(value);
+    }
+    if (relativeAxis) {
+      const duration = value - timeExtents[0];
+      return duration < 0 ? '' : humanizeDuration(duration, { largest: 1 });
+    }
+    const [min, max] = scaleX.domain().map((v) => v.valueOf());
+    return dateTimeFormat(value, { format: graphTimeFormat(ticks, min, max), timeZone });
+  };
+  // As many ticks as fit without their labels touching: measure a label at
+  // the density a 90 px spacing would give, then space ticks by its width.
+  const denseTicks = Math.max(2, Math.floor(chartWidth / 90));
+  const labelWidth =
+    d3.max(scaleX.ticks(denseTicks).map((t) => measureText(formatTick(t.valueOf(), denseTicks), font))) ?? 0;
+  const tickCount = Math.max(2, Math.min(denseTicks, Math.floor(chartWidth / (labelWidth + 24))));
   const axisX = d3
     .axisBottom(scaleX as d3.AxisScale<d3.NumberValue>)
     .ticks(tickCount)
-    .tickFormat((d) => {
-      const value = d.valueOf();
-      if (compareMode) {
-        return shortDuration(value);
-      }
-      if (relativeAxis) {
-        const duration = value - timeExtents[0];
-        return duration < 0 ? '' : humanizeDuration(duration, { largest: 1 });
-      }
-      const [min, max] = scaleX.domain().map((v) => v.valueOf());
-      const format = graphTimeFormat(tickCount, min, max);
-      return dateTimeFormat(value, { format, timeZone });
-    });
+    .tickFormat((d) => formatTick(d.valueOf(), tickCount));
 
   // Limit bar height to 25% of the chart height.
   const barHeightLimit = 0.25;
@@ -680,9 +723,10 @@ export const TimelineChart = ({
               </button>
             </div>
 
-            <div className={cx(styles.multiSelect, styles.scrollbars)}>
+            <div className={cx(styles.multiSelect, styles.scrollbars)} ref={filterBoxRef}>
               <MultiSelect<string>
                 isClearable
+                maxVisibleValues={chipsThatFit(selectedGroupsForFilter, filterBoxWidth, font)}
                 placeholder="Select items to visualize"
                 value={selectedGroupsForFilter}
                 options={filterKeys.map((k) => ({ label: k, value: k }))}
@@ -697,11 +741,12 @@ export const TimelineChart = ({
         )}
 
         {uniqueGroups.length > 1 && (
-          <div className={cx(styles.builds, styles.scrollbars)}>
+          <div className={cx(styles.builds, styles.scrollbars)} ref={buildsBoxRef}>
             <span className={styles.buildsLabel} title="The first selected value is the reference for the comparison">
               {groupByField?.name}
             </span>
             <MultiSelect<string>
+              maxVisibleValues={chipsThatFit(selectedBuilds, buildsBoxWidth, font)}
               placeholder="Select builds"
               value={selectedBuilds}
               options={uniqueGroups.map((g) => ({ label: g, value: g }))}

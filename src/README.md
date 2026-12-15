@@ -56,6 +56,8 @@ In the single-run view, turn on **Mark** and click the chart to pin a time. Each
 time and the time since the previous mark, e.g. `+520 ms`, so two clicks measure a duration.
 Click a mark to remove it.
 
+![Single run with two marks measuring NoiseReduction.apply()](img/screenshot-single.png)
+
 ## More
 
 - **Search** with plain text, whole word, case-sensitive or regex matching. Add or remove
